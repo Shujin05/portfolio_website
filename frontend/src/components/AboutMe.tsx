@@ -1,41 +1,23 @@
 import profile from "../assets/pfp.jpg";
 import profile2 from "../assets/profile2.jpg"; 
-import profile3 from "../assets/profile3.mp4"; 
+import profile3 from "../assets/profile3.jpg"; 
 import profile4 from "../assets/profile4.jpg"; 
-import profile5 from "../assets/profile5.mp4"; 
-import React, { useState, useEffect, useRef } from "react";
+import profile5 from "../assets/profile5.jpg"; 
+import React, { useState, useEffect } from "react";
 import { TypeAnimation } from "react-type-animation";
 
 const AboutMe: React.FC = () => {
-  const media = [
-    { type: "image", src: profile },
-    { type: "video", src: profile3 }, 
-    { type: "image", src: profile2 },
-    { type: "image", src: profile4 },
-    { type: "video", src: profile5 }
-  ];
+  const images = [profile, profile4, profile2, profile5, profile3];
 
   const [currentIndex, setCurrentIndex] = useState(0);
 
-  const videoRef = useRef<HTMLVideoElement | null>(null);
-
   useEffect(() => {
-    const mediaInterval = setInterval(() => {
-      if (media[currentIndex].type === "video") {
-        if (videoRef.current && videoRef.current.paused) {
-          videoRef.current.play();
-        }
-      } else {
-        setCurrentIndex((prevIndex) => (prevIndex + 1) % media.length);
-      }
-    }, 1500); 
+    const imageInterval = setInterval(() => {
+      setCurrentIndex((prevIndex) => (prevIndex + 1) % images.length); 
+    }, 3000);
 
-    return () => clearInterval(mediaInterval); 
-  }, [currentIndex]);
-
-  const handleVideoEnd = () => {
-    setCurrentIndex((prevIndex) => (prevIndex + 1) % media.length);
-  };
+    return () => clearInterval(imageInterval);
+  }, []);
 
   return (
     <section className="py-20 px-6 flex justify-between items-center">
@@ -56,28 +38,16 @@ const AboutMe: React.FC = () => {
         ></TypeAnimation>
         <p className="font-sans text-lg py-2">
           a Data Science & Analytics and Computer Science student at NUS,
-          passionate about using both data science and software
+          passionate about the intersection of data science and software
           engineering to build meaningful products
         </p>
       </div>
       <div className="px-20">
-        {media[currentIndex].type === "image" ? (
-          <img
-            src={media[currentIndex].src}
-            className="w-100 h-100 rounded-full object-cover"
-            alt="Profile"
-          />
-        ) : (
-          <video
-            ref={videoRef}
-            className="w-100 h-100 rounded-full object-cover"
-            onEnded={handleVideoEnd}
-            muted
-            autoPlay
-          >
-            <source src={media[currentIndex].src} type="video/mp4" />
-          </video>
-        )}
+        <img
+          src={images[currentIndex]} 
+          className="w-100 h-100 rounded-full object-cover"
+          alt="Profile"
+        />
       </div>
     </section>
   );
